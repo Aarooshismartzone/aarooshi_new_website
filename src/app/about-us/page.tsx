@@ -1,9 +1,9 @@
 'use client'
-import React, { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import { Plus_Jakarta_Sans, Unbounded } from 'next/font/google'
-import type { IconType } from 'react-icons'
-import { FiArrowUpRight, FiAward, FiCheckCircle, FiMenu, FiMoon, FiSun, FiUsers, FiX, FiZap } from 'react-icons/fi'
+import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { Plus_Jakarta_Sans, Unbounded } from 'next/font/google';
+import type { IconType } from 'react-icons';
+import { FiArrowUpRight, FiAward, FiCheckCircle, FiMenu, FiMoon, FiSun, FiUsers, FiX, FiZap } from 'react-icons/fi';
 import './about.css'
 
 /* ------------------------------------------------------------------ */
