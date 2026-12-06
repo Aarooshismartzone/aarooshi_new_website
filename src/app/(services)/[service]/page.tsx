@@ -17,7 +17,7 @@ const body = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body' });
 const IMAGE_BASE = '/images/banners/';
 
 /* Google Apps Script Web App URL (set NEXT_PUBLIC_GOOGLE_SCRIPT_URL in your environment) */
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwXkAxzEyW42o_wPxOxvCTDj786lvswb2Q-oU9UhrFpRV45kf64v5oRms8FMBSEjUQang/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyW6oxQWcOXnU4a60NYtQpAC4eVPHfOOLw1PpmvH9_mhx5ULG_uGfa_rlopVt_I6je2mg/exec';
 const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about-us' },
