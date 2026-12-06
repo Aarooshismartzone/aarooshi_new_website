@@ -80,9 +80,16 @@
     border: 1px solid rgb(226 232 240);
     background: #fff;
     padding: 0.8rem 1rem;
-    font-size: 0.9rem;
+    /* 16px on phones: anything smaller makes iOS Safari zoom the page when a field is focused */
+    font-size: 1rem;
     color: rgb(15 23 42);
     transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+@media (min-width: 640px) {
+    .svc-field {
+        font-size: 0.9rem;
+    }
 }
 
 .svc-field::placeholder {

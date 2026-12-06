@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   title: "Aarooshi®",
   description: "The most ideal Website Development Company in Asia, Europe and North America.",
   keywords: "website development company, Indian web development company, website development services, Best Website developer in Chicago, Best Website Developer in London, Best website developer in Ireland, e-commerce website, LMS website development, CRM website development, Informative website, Laravel Website, WordPress Website, React JS, Node JS, Next JS",
-  
+  verification: {
+    google: "kRAlFkObADkvfumql6RFNItHmCWqBCDUExMUbygZ2to",
+  },
+
   // Open Graph Metadata
   openGraph: {
     type: "website", // or "article" depending on the page
