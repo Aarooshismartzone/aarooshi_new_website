@@ -1,0 +1,83 @@
+/* Privacy policy page. All classes are prefixed .prv- so nothing clashes with other components. */
+
+@keyframes prv-rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes prv-drift {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(22px, -16px);
+    }
+}
+
+.prv-rise {
+    opacity: 0;
+    animation: prv-rise .75s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.prv-drift {
+    animation: prv-drift 14s ease-in-out infinite;
+}
+
+/* "On this page" dropdown on phones: remove the default marker, rotate our own chevron */
+.prv-details>summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.prv-details>summary::-webkit-details-marker {
+    display: none;
+}
+
+.prv-details[open] .prv-chevron {
+    transform: rotate(180deg);
+}
+
+.prv-chevron {
+    transition: transform .25s ease;
+}
+
+/* Keep long email addresses and URLs from pushing the page wider on small screens */
+.prv-doc {
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    .prv-noprint {
+        display: none !important;
+    }
+
+    .prv-rise {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prv-rise {
+        opacity: 1;
+        animation: none;
+    }
+
+    .prv-drift {
+        animation: none;
+    }
+
+    .prv-chevron {
+        transition: none;
+    }
+}

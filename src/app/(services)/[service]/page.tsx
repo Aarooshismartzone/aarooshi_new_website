@@ -53,6 +53,7 @@ const Page: React.FC<PageProps> = ({ params }) => {
     const [sending, setSending] = useState<boolean>(false);
     const [submitted, setSubmitted] = useState<boolean>(false);
     const [submitError, setSubmitError] = useState<string>('');
+    const [consent, setConsent] = useState<boolean>(false);
 
     /* theme: saved choice first, otherwise system setting (same logic as the home page) */
     useEffect(() => {
@@ -65,6 +66,7 @@ const Page: React.FC<PageProps> = ({ params }) => {
     /* a different service should start with a fresh form */
     useEffect(() => {
         setSubmitted(false);
+        setConsent(false);
         setForm({ name: '', email: '', phone: '', message: '' });
     }, [params.service]);
 
@@ -78,6 +80,11 @@ const Page: React.FC<PageProps> = ({ params }) => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setSubmitError('');
+
+        if (!consent) {
+            setSubmitError('Please tick the consent box to send your enquiry.');
+            return;
+        }
 
         if (!GOOGLE_SCRIPT_URL) {
             setSubmitError('The enquiry form is not configured yet. Please try again later.');
@@ -109,6 +116,7 @@ const Page: React.FC<PageProps> = ({ params }) => {
             });
 
             setSubmitted(true);
+            setConsent(false);
             setForm({ name: '', email: '', phone: '', message: '' });
         } catch (error) {
             console.error('Enquiry submission failed:', error);
@@ -262,6 +270,18 @@ const Page: React.FC<PageProps> = ({ params }) => {
                                                     <textarea id="message" name="message" rows={4} placeholder="Tell us a little about what you need"
                                                         value={form.message} onChange={e => setForm(v => ({ ...v, message: e.target.value }))}
                                                         className="svc-field resize-y" />
+                                                </div>
+                                                <div className="sm:col-span-2">
+                                                    <label htmlFor="consent" className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 text-sm leading-relaxed text-slate-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300">
+                                                        <input id="consent" name="consent" type="checkbox" required checked={consent}
+                                                            onChange={e => { setConsent(e.target.checked); if (e.target.checked) setSubmitError(''); }}
+                                                            className={`mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-[#4D8DF7] ${focusRing}`} />
+                                                        <span>
+                                                            I agree that Aarooshi® may use my name, email address, phone number and message only to respond to my enquiry about {s.title}. I have read the{' '}
+                                                            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-medium text-[#2F6FE0] underline underline-offset-4 hover:text-[#8B3FE8] dark:text-[#22C8F0] dark:hover:text-white">Privacy Policy</a>
+                                                            {' '}and understand that I can withdraw my consent at any time by emailing contact@aarooshi.com.
+                                                        </span>
+                                                    </label>
                                                 </div>
                                                 {submitError && (
                                                     <p className="sm:col-span-2 text-sm text-red-600 dark:text-red-400" role="alert">
