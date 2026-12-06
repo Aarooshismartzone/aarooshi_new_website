@@ -1,0 +1,97 @@
+@keyframes git-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes git-sway {
+
+    0%,
+    100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes git-drift {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(24px, -18px);
+    }
+}
+
+.git-rise {
+    opacity: 0;
+    animation: git-rise .8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.git-sway {
+    animation: git-sway 10s ease-in-out infinite;
+}
+
+.git-drift {
+    animation: git-drift 14s ease-in-out infinite;
+}
+
+/* Contact cards: a soft light follows the cursor (position set from page.tsx via --mx / --my) */
+.git-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.git-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity .35s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(77, 141, 247, .20), transparent 70%);
+}
+
+.git-card:hover::before,
+.git-card:focus-visible::before {
+    opacity: 1;
+}
+
+.dark .git-card::before {
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 200, 240, .16), transparent 70%);
+}
+
+/* On touch devices there is no cursor, so keep the cards plain */
+@media (hover: none) {
+    .git-card::before {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .git-rise {
+        opacity: 1;
+        animation: none;
+    }
+
+    .git-sway,
+    .git-drift {
+        animation: none;
+    }
+
+    .git-card::before {
+        transition: none;
+    }
+}

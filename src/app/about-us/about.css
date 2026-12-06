@@ -1,0 +1,95 @@
+/* About page. All classes are prefixed .abt- so nothing clashes with other components. */
+
+@keyframes abt-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes abt-sway {
+
+    0%,
+    100% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes abt-drift {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(24px, -18px);
+    }
+}
+
+.abt-rise {
+    opacity: 0;
+    animation: abt-rise .8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.abt-sway {
+    animation: abt-sway 10s ease-in-out infinite;
+}
+
+.abt-drift {
+    animation: abt-drift 14s ease-in-out infinite;
+}
+
+/* Scroll reveal: starts hidden, page.tsx adds .abt-in when the block enters the viewport */
+.abt-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.abt-reveal.abt-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Gradient hairline on the mission card */
+.abt-frame {
+    position: relative;
+    background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        linear-gradient(135deg, #22C8F0, #4D8DF7, #8B3FE8) border-box;
+    border: 1.5px solid transparent;
+}
+
+.dark .abt-frame {
+    background:
+        linear-gradient(#0B1130, #0B1130) padding-box,
+        linear-gradient(135deg, #22C8F0, #4D8DF7, #8B3FE8) border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .abt-rise {
+        opacity: 1;
+        animation: none;
+    }
+
+    .abt-sway,
+    .abt-drift {
+        animation: none;
+    }
+
+    .abt-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

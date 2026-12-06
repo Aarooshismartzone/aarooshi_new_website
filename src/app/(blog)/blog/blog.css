@@ -1,0 +1,66 @@
+/* Blog listing page (replaces style.scss and styles/style.module.scss). Prefixed .blgp- */
+
+@keyframes blgp-shimmer {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes blgp-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes blgp-drift {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(24px, -18px);
+    }
+}
+
+/* The animated "Aarooshi® Blog" heading: a slow gradient sweep in the logo colours */
+.blgp-title {
+    background-image: linear-gradient(100deg, #22C8F0, #4D8DF7, #8B3FE8, #4D8DF7, #22C8F0);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: blgp-shimmer 8s linear infinite;
+}
+
+.blgp-rise {
+    opacity: 0;
+    animation: blgp-rise .8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.blgp-drift {
+    animation: blgp-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blgp-title {
+        animation: none;
+    }
+
+    .blgp-rise {
+        opacity: 1;
+        animation: none;
+    }
+
+    .blgp-drift {
+        animation: none;
+    }
+}

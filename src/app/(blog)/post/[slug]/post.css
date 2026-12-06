@@ -1,0 +1,245 @@
+/* Post page. Prefixed .pst- so nothing clashes with other rules.
+   .pst-content styles the raw HTML that comes from PostData[].content, whatever tags it contains. */
+
+@keyframes pst-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.pst-rise {
+    opacity: 0;
+    animation: pst-rise .8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+/* Reading progress bar (page.tsx sets the transform while scrolling) */
+.pst-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, #22C8F0, #4D8DF7, #8B3FE8);
+}
+
+/* ------------------------------ Article body ------------------------------ */
+.pst-content {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgb(51 65 85);
+    overflow-wrap: break-word;
+}
+
+.dark .pst-content {
+    color: rgb(203 213 225);
+}
+
+.pst-content> :first-child {
+    margin-top: 0;
+}
+
+.pst-content p {
+    margin: 1.3em 0;
+}
+
+.pst-content h1,
+.pst-content h2,
+.pst-content h3,
+.pst-content h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.3;
+    color: rgb(15 23 42);
+}
+
+.dark .pst-content h1,
+.dark .pst-content h2,
+.dark .pst-content h3,
+.dark .pst-content h4 {
+    color: #fff;
+}
+
+.pst-content h1,
+.pst-content h2 {
+    font-size: 1.6rem;
+    margin: 2.2em 0 .7em;
+}
+
+.pst-content h3 {
+    font-size: 1.25rem;
+    margin: 1.9em 0 .6em;
+}
+
+.pst-content h4 {
+    font-size: 1.05rem;
+    margin: 1.6em 0 .5em;
+}
+
+.pst-content strong {
+    font-weight: 700;
+    color: rgb(15 23 42);
+}
+
+.dark .pst-content strong {
+    color: #fff;
+}
+
+.pst-content a {
+    color: #2F6FE0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color .2s ease;
+}
+
+.pst-content a:hover {
+    color: #8B3FE8;
+}
+
+.dark .pst-content a {
+    color: #22C8F0;
+}
+
+.dark .pst-content a:hover {
+    color: #fff;
+}
+
+.pst-content ul,
+.pst-content ol {
+    margin: 1.3em 0;
+    padding-left: 1.5rem;
+}
+
+.pst-content ul {
+    list-style: disc;
+}
+
+.pst-content ol {
+    list-style: decimal;
+}
+
+.pst-content li {
+    margin: .5em 0;
+    padding-left: .25rem;
+}
+
+.pst-content li::marker {
+    color: #4D8DF7;
+}
+
+.pst-content img,
+.pst-content video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2em auto;
+    border-radius: 1rem;
+}
+
+.pst-content iframe {
+    display: block;
+    max-width: 100%;
+    margin: 2em auto;
+    border: 0;
+    border-radius: 1rem;
+}
+
+.pst-content blockquote {
+    margin: 2em 0;
+    padding: .2em 0 .2em 1.4rem;
+    border-left: 4px solid #4D8DF7;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: rgb(15 23 42);
+}
+
+.dark .pst-content blockquote {
+    border-left-color: #22C8F0;
+    color: #fff;
+}
+
+.pst-content hr {
+    margin: 2.5em 0;
+    border: 0;
+    height: 1px;
+    background: rgb(226 232 240);
+}
+
+.dark .pst-content hr {
+    background: rgba(255, 255, 255, .12);
+}
+
+.pst-content code {
+    padding: .15em .4em;
+    border-radius: .4rem;
+    font-size: .9em;
+    background: rgb(241 245 249);
+    color: #6D28D9;
+}
+
+.dark .pst-content code {
+    background: rgba(255, 255, 255, .08);
+    color: #C4B5FD;
+}
+
+.pst-content pre {
+    margin: 1.6em 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border-radius: 1rem;
+    font-size: .9rem;
+    line-height: 1.7;
+    background: #0B1130;
+    color: #E2E8F0;
+}
+
+.pst-content pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+}
+
+/* wide tables scroll inside themselves instead of breaking the page */
+.pst-content table {
+    display: block;
+    width: 100%;
+    margin: 1.8em 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: .95rem;
+}
+
+.pst-content th,
+.pst-content td {
+    padding: .65rem .9rem;
+    text-align: left;
+    border: 1px solid rgb(226 232 240);
+}
+
+.pst-content th {
+    background: rgb(241 245 249);
+    font-weight: 600;
+}
+
+.dark .pst-content th,
+.dark .pst-content td {
+    border-color: rgba(255, 255, 255, .12);
+}
+
+.dark .pst-content th {
+    background: rgba(255, 255, 255, .05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pst-rise {
+        opacity: 1;
+        animation: none;
+    }
+}

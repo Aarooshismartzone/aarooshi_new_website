@@ -1,0 +1,56 @@
+/* Shared by BlogTopNav and Blogcard, so it travels with the components wherever they are used.
+   Everything is prefixed .blg- so it cannot clash with other rules. */
+
+@keyframes blg-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Cards enter one after another: page.tsx passes the position through --i */
+.blg-rise {
+    opacity: 0;
+    animation: blg-rise .7s cubic-bezier(.2, .7, .2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Line clamping without relying on a Tailwind plugin */
+.blg-clamp-2,
+.blg-clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blg-clamp-2 {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.blg-clamp-3 {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+/* Category chips scroll sideways on small screens; hide the scrollbar */
+.blg-chips {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.blg-chips::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blg-rise {
+        opacity: 1;
+        animation: none;
+    }
+}
